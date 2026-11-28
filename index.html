@@ -1,71 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#9d72c6">
 <title>MOTHER DAY ❤️ 29.11.2026</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;overflow:hidden}
-body{
- font-family:Georgia,serif;background:#000;color:white;
- user-select:none;-webkit-user-select:none;touch-action:manipulation;
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;
 }
+body{
+ font-family:Georgia,serif;
+ background:#000;color:white;
+ user-select:none;
+ -webkit-user-select:none;
+ touch-action:manipulation;
+}
+button{font-family:inherit}
 #screen{
- position:fixed;inset:0;min-height:100dvh;
- display:flex;align-items:center;justify-content:center;flex-direction:column;
- overflow:hidden;background:#000;transition:background 4s ease;
+ position:fixed;inset:0;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+ background:#000;
+ transition:background 3s ease;
  padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
 }
 #message{
- opacity:0;text-align:center;
- font-size:clamp(25px,6vw,48px);line-height:1.55;
- padding:20px;max-width:800px;
+ opacity:0;
+ text-align:center;
+ font-size:clamp(25px,6vw,48px);
+ line-height:1.55;
+ padding:20px;
+ max-width:800px;
  text-shadow:0 0 25px #fff,0 0 50px #e6aaff;
- transition:opacity 3s;z-index:3;
+ transition:opacity 3s;
+ z-index:3;
 }
 #heartButton{
- position:absolute;top:66%;width:115px;height:105px;
- border:0;background:transparent;opacity:0;transform:scale(.1);
- cursor:pointer;-webkit-tap-highlight-color:transparent;
- transition:opacity 2s,transform 2s;z-index:5;
+ position:absolute;
+ top:66%;
+ width:115px;height:105px;
+ border:0;background:transparent;
+ opacity:0;transform:scale(.1);
+ cursor:pointer;
+ transition:opacity 2s,transform 2s;
+ z-index:5;
 }
-#heartButton.show{opacity:1;transform:scale(1)}
+#heartButton.show{
+ opacity:1;transform:scale(1);
+}
 .heart{
- position:absolute;width:75px;height:75px;background:#ff75b9;
- transform:rotate(-45deg);left:20px;top:20px;
+ position:absolute;
+ width:75px;height:75px;
+ background:#ff75b9;
+ transform:rotate(-45deg);
+ left:20px;top:20px;
  filter:drop-shadow(0 0 20px #ff8aca);
 }
 .heart:before,.heart:after{
- content:"";position:absolute;width:75px;height:75px;
- border-radius:50%;background:inherit;
+ content:"";
+ position:absolute;
+ width:75px;height:75px;
+ border-radius:50%;
+ background:inherit;
 }
 .heart:before{top:-38px;left:0}
 .heart:after{left:38px;top:0}
 
 .particle{
- position:absolute;width:5px;height:5px;background:#ffd5f0;
- border-radius:50%;pointer-events:none;box-shadow:0 0 10px #fff;
+ position:absolute;
+ width:5px;height:5px;
+ background:#ffd5f0;
+ border-radius:50%;
+ pointer-events:none;
+ box-shadow:0 0 10px #fff;
 }
 .flowerRain{
- position:absolute;top:-60px;font-size:clamp(22px,6vw,34px);
- animation:fall linear forwards;pointer-events:none;
+ position:absolute;
+ top:-60px;
+ font-size:30px;
+ animation:fall linear forwards;
+ pointer-events:none;
 }
 @keyframes fall{
  to{transform:translateY(120vh) rotate(720deg);opacity:0}
 }
-
 #flower{
- position:relative;width:min(290px,82vw);height:min(290px,82vw);
- opacity:0;transform:scale(.2);
+ position:relative;
+ width:min(290px,82vw);
+ height:min(290px,82vw);
+ opacity:0;
+ transform:scale(.2);
  transition:opacity 2s,transform 2s;
- z-index:4;flex:none;
+ z-index:4;
+ flex:none;
 }
-#flower.visible{opacity:1;transform:scale(1)}
+#flower.visible{
+ opacity:1;transform:scale(1);
+}
 #flowerCore{
- position:absolute;inset:0;transform-origin:center;
+ position:absolute;inset:0;
+ transform-origin:center;
 }
 #flower.rotating #flowerCore{
  animation:flowerTurn 28s linear infinite;
@@ -74,7 +117,8 @@ body{
  to{transform:rotate(360deg)}
 }
 .petal{
- position:absolute;left:calc(50% - 35px);
+ position:absolute;
+ left:calc(50% - 35px);
  top:calc(50% - 125px);
  width:70px;height:115px;
  background:linear-gradient(145deg,#fff0fc,#ff77c8,#b85cff);
@@ -83,9 +127,14 @@ body{
  transform:rotate(var(--angle)) scale(0);
  transition:transform 1.3s cubic-bezier(.2,1.5,.4,1);
  box-shadow:0 0 20px #ff9ee3;
- display:flex;align-items:center;justify-content:center;
- text-align:center;color:#5b1756;
- font-size:12px;font-weight:bold;padding:8px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#5b1756;
+ font-size:12px;
+ font-weight:bold;
+ padding:8px;
 }
 .petal.active{
  transform:rotate(var(--angle)) scale(1);
@@ -98,28 +147,46 @@ body{
  to{transform:rotate(360deg)}
 }
 #center{
- position:absolute;width:65px;height:65px;
+ position:absolute;
+ width:65px;height:65px;
  background:radial-gradient(#fff4a8,#ffbf55,#ff8bca);
  border-radius:50%;
  left:calc(50% - 32.5px);
  top:calc(50% - 32.5px);
- box-shadow:0 0 35px #ffdc7b;z-index:5;
+ box-shadow:0 0 35px #ffdc7b;
+ z-index:5;
 }
 #hint{
  position:absolute;
  bottom:calc(7% + env(safe-area-inset-bottom));
- width:90%;font-size:clamp(15px,4vw,18px);
- text-align:center;color:#fff0ff;opacity:0;
- transition:opacity 1s;z-index:6;
+ width:90%;
+ font-size:clamp(15px,4vw,18px);
+ text-align:center;
+ color:#fff0ff;
+ opacity:0;
+ transition:opacity 1s;
+ z-index:6;
  text-shadow:0 1px 8px #754078;
 }
 #hint.show{opacity:1}
+#date{
+ position:absolute;
+ bottom:calc(16px + env(safe-area-inset-bottom));
+ opacity:0;
+ color:#ffe4fa;
+ font-size:11px;
+ letter-spacing:4px;
+ transition:opacity 2s;
+ text-align:center;
+}
 
 .finalHeart{
- position:absolute;font-size:clamp(30px,8vw,44px);
- cursor:pointer;animation:float 3s ease-in-out infinite;
- z-index:8;filter:drop-shadow(0 0 12px pink);
- -webkit-tap-highlight-color:transparent;
+ position:absolute;
+ font-size:clamp(30px,8vw,44px);
+ cursor:pointer;
+ animation:float 3s ease-in-out infinite;
+ z-index:8;
+ filter:drop-shadow(0 0 12px pink);
 }
 .finalHeart.big{
  font-size:clamp(85px,23vw,130px);
@@ -130,19 +197,19 @@ body{
  50%{transform:translate(-50%,-50%) scale(1.13)}
 }
 @keyframes float{
- 50%{translate:0 -25px;rotate:12deg}
+ 50%{transform:translateY(-25px) rotate(12deg)}
 }
 .falling{
  animation:heartFall 1.8s ease-in forwards!important;
 }
 @keyframes heartFall{
- to{translate:0 120vh;rotate:540deg;opacity:0}
+ to{transform:translateY(120vh) rotate(540deg);opacity:0}
 }
 .flyUp{
  animation:flyUp 1.5s ease-in forwards!important;
 }
 @keyframes flyUp{
- to{translate:0 -130vh;rotate:400deg;opacity:0}
+ to{transform:translateY(-130vh) rotate(400deg);opacity:0}
 }
 #flower.spinning{
  animation:spinFall 3s ease-in forwards;
@@ -152,19 +219,14 @@ body{
  65%{transform:rotate(1100deg) scale(1.05)}
  100%{transform:translateY(120vh) rotate(1500deg) scale(.5);opacity:0}
 }
-#date{
- position:absolute;
- bottom:calc(16px + env(safe-area-inset-bottom));
- opacity:0;color:#ffe4fa;
- font-size:11px;letter-spacing:4px;
- transition:opacity 2s;text-align:center;
-}
 
-/* Вопрос и кнопки */
+/* Диалоги */
 .dialog{
- z-index:15;text-align:center;
- width:min(92vw,480px);padding:24px 18px;
- animation:appear .8s ease both;
+ z-index:15;
+ text-align:center;
+ width:min(92vw,480px);
+ padding:24px 18px;
+ animation:appear .9s ease both;
 }
 @keyframes appear{
  from{opacity:0;transform:translateY(20px) scale(.94)}
@@ -176,25 +238,104 @@ body{
  text-shadow:0 0 18px #ffb5df;
  margin:0 0 25px;
 }
-.actions{
- display:flex;justify-content:center;gap:14px;flex-wrap:wrap;
-}
 .action{
- border:1px solid #ffffff99;border-radius:999px;
- padding:13px 28px;min-width:105px;
- background:#fff2;color:white;
+ border:1px solid #ffffff99;
+ border-radius:999px;
+ padding:14px 28px;
+ min-width:120px;
+ background:#fff2;
+ color:white;
+ font-size:17px;
  box-shadow:0 0 18px #ffb5df55;
  cursor:pointer;
 }
-#yes{
+#nextLove{
  background:linear-gradient(135deg,#ff80bd,#b875f5);
 }
-#no.gone{
- animation:noDrop 1.2s ease-in forwards;
+.evaporate{
+ animation:evaporate 1.1s ease forwards!important;
  pointer-events:none;
 }
-@keyframes noDrop{
- to{transform:translate(35px,110vh) rotate(80deg);opacity:0}
+@keyframes evaporate{
+ to{
+  opacity:0;
+  transform:scale(1.5) translateY(-30px);
+  filter:blur(15px);
+ }
+}
+
+/* Стаканчики */
+.cupTitle{
+ position:absolute;
+ top:20%;
+ width:90%;
+ text-align:center;
+ font-size:clamp(22px,6vw,32px);
+ text-shadow:0 0 20px #ff9bd5;
+ z-index:20;
+ animation:appear 1.5s ease both;
+}
+.cupArea{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:clamp(35px,12vw,75px);
+ width:100%;
+ z-index:20;
+}
+.cup{
+ position:relative;
+ border:0;
+ background:transparent;
+ font-size:clamp(85px,23vw,120px);
+ cursor:pointer;
+ transition:transform 1.5s cubic-bezier(.2,1,.3,1),opacity 1.5s;
+ filter:drop-shadow(0 10px 12px #542a7044);
+ -webkit-tap-highlight-color:transparent;
+}
+.cup.lift{
+ transform:translateY(-150px) rotate(-8deg) scale(1.12);
+}
+.cup.drop{
+ transform:translateY(120vh) rotate(35deg);
+ opacity:0;
+}
+.hiddenHeart{
+ position:absolute;
+ left:50%;top:50%;
+ transform:translate(-50%,-50%) scale(0);
+ font-size:75px;
+ z-index:25;
+ cursor:pointer;
+ transition:transform 1s cubic-bezier(.2,1.5,.4,1);
+ filter:drop-shadow(0 0 25px #ff5eae);
+}
+.hiddenHeart.reveal{
+ transform:translate(-50%,-50%) scale(1);
+ animation:heartBeat 1.4s infinite;
+}
+@keyframes heartBeat{
+ 50%{transform:translate(-50%,-50%) scale(1.2)}
+}
+
+/* Страница признания */
+.pageButtons{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:18px;
+}
+.pageButtons button{
+ min-width:190px;
+ font-size:17px;
+ padding:15px 25px;
+}
+#exitBtn{
+ background:linear-gradient(135deg,#e7b5ff,#bd8ce9);
 }
 #exitBtn.broken{
  animation:buttonBreak 1.4s ease-in forwards;
@@ -205,34 +346,45 @@ body{
  to{transform:translateY(110vh) rotate(80deg);opacity:0}
 }
 #moreBtn{
- display:none;margin-top:12px;
  background:linear-gradient(135deg,#ffb4d8,#fff0a8);
- color:#773b70;border:0;
+ color:#773b70;
+ border:0;
 }
 
 /* Жёлтая концовка */
 #yellowMessage{
  font-size:clamp(30px,8vw,48px);
- text-align:center;color:#8b4b22;
+ text-align:center;
+ color:#8b4b22;
  text-shadow:0 2px 0 #fff8,0 0 25px #fff;
- padding:22px;z-index:5;
+ padding:22px;
+ z-index:5;
 }
 .yellowHeart{
- position:absolute;font-size:32px;
- cursor:pointer;animation:float 3s ease-in-out infinite;
+ position:absolute;
+ font-size:32px;
+ cursor:pointer;
+ animation:float 3s ease-in-out infinite;
  z-index:3;
 }
 #catButton{
  position:absolute;
  bottom:calc(6% + env(safe-area-inset-bottom));
- font-size:34px;width:72px;height:65px;
- border:0;border-radius:50%;
- background:#fff9;color:#8b4b22;
- box-shadow:0 0 22px #fff8;z-index:12;
+ font-size:34px;
+ width:72px;height:65px;
+ border:0;
+ border-radius:50%;
+ background:#fff9;
+ color:#8b4b22;
+ box-shadow:0 0 22px #fff8;
+ z-index:12;
 }
 #rainbowOverlay{
- position:absolute;inset:0;opacity:0;
- pointer-events:none;z-index:2;
+ position:absolute;
+ inset:0;
+ opacity:0;
+ pointer-events:none;
+ z-index:2;
  background:linear-gradient(120deg,
  #ff4545,#ffad38,#fff34a,#51e987,#4e9fff,#b45cff);
  background-size:400% 400%;
@@ -243,10 +395,14 @@ body{
  to{background-position:100% 50%}
 }
 #rainbowText{
- display:none;position:absolute;top:34%;
- width:92%;text-align:center;
+ display:none;
+ position:absolute;
+ top:34%;
+ width:92%;
+ text-align:center;
  font-size:clamp(27px,7vw,43px);
- font-weight:bold;z-index:10;
+ font-weight:bold;
+ z-index:10;
  animation:rainbow 2s linear infinite;
 }
 @keyframes rainbow{
@@ -324,7 +480,7 @@ async function start(){
  createHeart();
 }
 
-// СЕРДЦЕ ИЗ 1000 ЧАСТИЦ
+// СЕРДЦЕ ИЗ ЧАСТИЦ
 function createHeart(){
  let cx=innerWidth/2;
  let cy=innerHeight*.72;
@@ -364,7 +520,7 @@ function rain(){
   setTimeout(()=>{
    let f=document.createElement('div');
    f.className='flowerRain';
-   f.textContent=a[Math.random()*a.length|0];
+   f.textContent=a[Math.floor(Math.random()*a.length)];
    f.style.left=Math.random()*100+'vw';
    f.style.animationDuration=3+Math.random()*4+'s';
 
@@ -393,7 +549,7 @@ function makeFlower(){
  core.appendChild(c);
 }
 
-// ОТКРЫТИЕ СЮРПРИЗА
+// НАЖАТИЕ НА СЕРДЦЕ
 button.addEventListener('click',async()=>{
  if(stage!==0)return;
 
@@ -416,7 +572,7 @@ button.addEventListener('click',async()=>{
  stage=2;
 });
 
-// ЛЕПЕСТКИ И ПАДЕНИЕ ЦВЕТКА
+// ОТКРЫТИЕ ЛЕПЕСТКОВ
 screen.addEventListener('click',async e=>{
 
  if(stage===2){
@@ -453,7 +609,7 @@ screen.addEventListener('click',async e=>{
  }
 });
 
-// КУЧА СЕРДЕЦ И ОДНО ОГРОМНОЕ
+// МНОГО СЕРДЕЦ
 function finalHearts(){
 
  let em=['❤️','💗','💕','💖','💞','💝','💘'];
@@ -467,9 +623,12 @@ function finalHearts(){
   h.style.left=Math.random()*88+'vw';
   h.style.top=Math.random()*82+'vh';
 
+  h.style.animationDelay=Math.random()*3+'s';
+
   screen.appendChild(h);
  }
 
+ // ОГРОМНОЕ СЕРДЦЕ
  let big=document.createElement('div');
 
  big.className='finalHeart big';
@@ -490,7 +649,7 @@ function finalHearts(){
    h.classList.add('falling');
   });
 
-  setTimeout(question,1400);
+  setTimeout(loveIntro,1400);
  };
 
  screen.appendChild(big);
@@ -498,87 +657,169 @@ function finalHearts(){
  say('Найди огромное сердечко и нажми на него ❤️');
 }
 
-// ВОПРОС МАМЕ
-function question(){
+// ПРИЗНАНИЕ
+function loveIntro(){
 
  hint.classList.remove('show');
 
  let d=document.createElement('div');
  d.className='dialog';
+ d.id='loveIntro';
 
  d.innerHTML=`
-  <h1>Мам, ты меня любишь? 🥺❤️</h1>
-  <div class="actions">
-   <button class="action" id="yes">Да ❤️</button>
-   <button class="action" id="no">Нет 🙈</button>
-  </div>
+  <h1>Я тебя люблю 😘❤️</h1>
+  <button class="action" id="nextLove">
+   Дальше 💗
+  </button>
  `;
 
  screen.appendChild(d);
 
- document.getElementById('no').onclick=()=>{
-
-  let n=document.getElementById('no');
-
-  n.classList.add('gone');
-
-  setTimeout(()=>n.remove(),1250);
- };
-
- document.getElementById('yes').onclick=()=>{
+ document.getElementById('nextLove').onclick=()=>{
 
   if(stage!==6)return;
-
   stage=7;
 
-  d.classList.add('flyUp');
+  d.classList.add('evaporate');
+
+  document.querySelectorAll('.finalHeart').forEach(h=>{
+   h.classList.add('evaporate');
+  });
 
   setTimeout(()=>{
    d.remove();
-   love();
-  },900);
+
+   document.querySelectorAll('.finalHeart').forEach(h=>h.remove());
+
+   showCups();
+  },1100);
  };
 }
 
-// Я ТЕБЯ ТОЖЕ ЛЮБЛЮ
-function love(){
+// ДВА СТАКАНЧИКА
+function showCups(){
 
- let d=document.createElement('div');
- d.className='dialog';
+ screen.style.background=
+ 'radial-gradient(ellipse at center,#c99be9,#9d72c6,#7854a5)';
 
- d.innerHTML=`
-  <h1>Я тебя тоже люблю! ❤️</h1>
-  <button class="action" id="exitBtn">Выйти из чата</button>
-  <br>
-  <button class="action" id="moreBtn">Это не всё 😘</button>
- `;
+ let title=document.createElement('div');
+ title.className='cupTitle';
+ title.textContent='Где сердечко? Чтобы выйти, нажми сердечко ❤️';
+ screen.appendChild(title);
 
- screen.appendChild(d);
+ let area=document.createElement('div');
+ area.className='cupArea';
+ area.id='cupArea';
 
- let x=document.getElementById('exitBtn');
- let m=document.getElementById('moreBtn');
+ let cups=[];
 
- x.onclick=()=>{
+ for(let i=0;i<2;i++){
 
-  if(x.classList.contains('broken'))return;
+  let cup=document.createElement('button');
+  cup.className='cup';
+  cup.textContent='🥤';
+  cup.setAttribute('aria-label','Стаканчик '+(i+1));
 
-  x.classList.add('broken');
+  cup.onclick=()=>chooseCup(i);
 
-  setTimeout(()=>{
-   x.remove();
-   m.style.display='inline-block';
-  },1350);
- };
+  area.appendChild(cup);
+  cups.push(cup);
+ }
 
- m.onclick=()=>{
+ screen.appendChild(area);
+
+ let heart=document.createElement('div');
+ heart.className='hiddenHeart';
+ heart.textContent='❤️';
+ heart.id='hiddenHeart';
+
+ screen.appendChild(heart);
+
+ function chooseCup(index){
 
   if(stage!==7)return;
-
   stage=8;
 
-  d.remove();
+  title.classList.add('evaporate');
 
-  yellow();
+  cups[index].classList.add('lift');
+
+  cups[1-index].classList.add('drop');
+
+  setTimeout(()=>{
+   title.remove();
+   heart.classList.add('reveal');
+  },1100);
+
+  heart.onclick=()=>{
+   if(stage!==8)return;
+
+   stage=9;
+
+   area.classList.add('evaporate');
+   heart.classList.add('evaporate');
+
+   setTimeout(()=>{
+    area.remove();
+    heart.remove();
+    lovePage();
+   },1100);
+  };
+ }
+}
+
+// НОВАЯ СТРАНИЦА
+function lovePage(){
+
+ screen.style.background=
+ 'radial-gradient(ellipse at center,#dca9f5,#ad7bd1,#8056aa)';
+
+ let page=document.createElement('div');
+ page.className='dialog';
+ page.id='lovePage';
+
+ page.innerHTML=`
+  <h1>Я тебя тоже очень люблю! ❤️</h1>
+
+  <div class="pageButtons">
+   <button class="action" id="exitBtn">
+    Выйти из чата
+   </button>
+
+   <button class="action" id="moreBtn">
+    Это не всё 😘
+   </button>
+  </div>
+ `;
+
+ screen.appendChild(page);
+
+ let exit=document.getElementById('exitBtn');
+ let more=document.getElementById('moreBtn');
+
+ exit.onclick=()=>{
+
+  if(exit.classList.contains('broken'))return;
+
+  exit.classList.add('broken');
+
+  setTimeout(()=>{
+   exit.remove();
+  },1400);
+ };
+
+ more.onclick=()=>{
+
+  if(stage!==9)return;
+
+  stage=10;
+
+  page.classList.add('evaporate');
+
+  setTimeout(()=>{
+   page.remove();
+   yellow();
+  },1100);
  };
 }
 
@@ -614,7 +855,7 @@ function yellow(){
 
   h.onclick=()=>{
 
-   let c=palette[Math.random()*palette.length|0];
+   let c=palette[Math.floor(Math.random()*palette.length)];
 
    screen.style.background=c;
 
@@ -631,12 +872,12 @@ function yellow(){
 
  screen.appendChild(cat);
 
- // ПОСЛЕДНИЙ СЮРПРИЗ
+ // РАДУЖНЫЙ ФИНАЛ
  cat.onclick=()=>{
 
-  if(stage!==8)return;
+  if(stage!==10)return;
 
-  stage=9;
+  stage=11;
 
   document.getElementById('rainbowOverlay').style.opacity='.78';
 
