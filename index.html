@@ -300,10 +300,10 @@ button{font-family:inherit}
  left:50%;
  top:50%;
  transform:translate(-50%,-50%);
- font-size:65px;
+ font-size:42px;
  z-index:1;
  cursor:pointer;
- filter:drop-shadow(0 0 20px #ff5eae);
+ filter:drop-shadow(0 0 15px #ff5eae);
 }
 .cup{
  position:absolute;
@@ -331,6 +331,16 @@ button{font-family:inherit}
 }
 .cupHeart.reveal{
  animation:heartBeat 1.4s infinite;
+}
+.cupHeart.drop{
+ animation:cupHeartDrop 1.5s ease-in forwards;
+ pointer-events:none;
+}
+@keyframes cupHeartDrop{
+ to{
+  transform:translate(-50%,120vh) rotate(400deg);
+  opacity:0;
+ }
 }
 @keyframes heartBeat{
  50%{transform:translate(-50%,-50%) scale(1.2)}
@@ -791,34 +801,31 @@ function showCups(){
 
   title.classList.add('evaporate');
 
-  // Поднимается только выбранный стаканчик.
-  // Сердце остаётся на своём месте.
+  // Выбранный стаканчик поднимается.
+  // Сердечко остаётся на месте.
   cups[index].classList.add('lift');
+  hearts[index].classList.add('reveal');
 
-  // Второй стаканчик падает.
+  // Второй стаканчик и его сердечко падают вместе.
   cups[1-index].classList.add('drop');
+  hearts[1-index].classList.add('drop');
 
   setTimeout(()=>{
    title.remove();
-
-   // Открываем оба сердца для нажатия.
-   hearts.forEach(h=>h.classList.add('reveal'));
   },1100);
 
-  hearts.forEach(heart=>{
-   heart.onclick=()=>{
-    if(stage!==8)return;
+  hearts[index].onclick=()=>{
+   if(stage!==8)return;
 
-    stage=9;
+   stage=9;
 
-    area.classList.add('evaporate');
+   area.classList.add('evaporate');
 
-    setTimeout(()=>{
-     area.remove();
-     lovePage();
-    },1100);
-   };
-  });
+   setTimeout(()=>{
+    area.remove();
+    lovePage();
+   },1100);
+  };
  }
 }
 
@@ -856,7 +863,6 @@ function lovePage(){
 
  more.onclick=()=>{
 
-  // Нельзя нажать до полного падения первой кнопки.
   if(stage!==9 || !shell.classList.contains('ready'))return;
 
   stage=10;
@@ -876,7 +882,6 @@ function lovePage(){
   shell.classList.add('broken');
   exit.classList.add('broken');
 
-  // Ждём полного окончания анимации падения.
   exit.addEventListener('animationend',()=>{
    exit.style.display='none';
    shell.classList.add('ready');
