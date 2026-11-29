@@ -3,214 +3,964 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Для мамы ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9d72c6">
+<title>MOTHER DAY ❤️ 29.11.2026</title>
+
 <style>
 *{box-sizing:border-box}
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;
+}
 body{
- margin:0;overflow:hidden;font-family:Arial,sans-serif;
- background:#080414;color:white;
+ font-family:Georgia,serif;
+ background:#000;color:white;
+ user-select:none;
+ -webkit-user-select:none;
+ touch-action:manipulation;
 }
-.scene{
- position:absolute;inset:0;display:flex;
- align-items:center;justify-content:center;
- flex-direction:column;text-align:center;
- padding:20px;opacity:0;pointer-events:none;
- transition:opacity 1s,background 2s;
+button{font-family:inherit}
+#screen{
+ position:fixed;inset:0;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ overflow:hidden;
+ background:#000;
+ transition:background 3s ease;
+ padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
 }
-.scene.active{opacity:1;pointer-events:auto}
-h1{font-size:clamp(28px,7vw,48px)}
-p{font-size:20px}
-button{
- border:0;border-radius:30px;padding:15px 25px;
- font-size:19px;background:#ff4d91;color:white;
- cursor:pointer;margin:10px;
- box-shadow:0 5px 20px #0005;
+#message{
+ opacity:0;
+ text-align:center;
+ font-size:clamp(25px,6vw,48px);
+ line-height:1.55;
+ padding:20px;
+ max-width:800px;
+ text-shadow:0 0 25px #fff,0 0 50px #e6aaff;
+ transition:opacity 3s;
+ z-index:3;
 }
-button:active{transform:scale(.94)}
-.heart{font-size:65px;cursor:pointer;animation:pulse 1s infinite}
-@keyframes pulse{50%{transform:scale(1.2)}}
-#intro{background:radial-gradient(#5c267e,#10051d)}
-#cups{background:linear-gradient(#21103e,#090515)}
-.cups{display:flex;gap:35px;margin-top:30px}
+#heartButton{
+ position:absolute;
+ top:66%;
+ width:115px;height:105px;
+ border:0;background:transparent;
+ opacity:0;transform:scale(.1);
+ cursor:pointer;
+ transition:opacity 2s,transform 2s;
+ z-index:5;
+}
+#heartButton.show{
+ opacity:1;transform:scale(1);
+}
+.heart{
+ position:absolute;
+ width:75px;height:75px;
+ background:#ff75b9;
+ transform:rotate(-45deg);
+ left:20px;top:20px;
+ filter:drop-shadow(0 0 20px #ff8aca);
+}
+.heart:before,.heart:after{
+ content:"";
+ position:absolute;
+ width:75px;height:75px;
+ border-radius:50%;
+ background:inherit;
+}
+.heart:before{top:-38px;left:0}
+.heart:after{left:38px;top:0}
+
+.particle{
+ position:absolute;
+ width:5px;height:5px;
+ background:#ffd5f0;
+ border-radius:50%;
+ pointer-events:none;
+ box-shadow:0 0 10px #fff;
+}
+.flowerRain{
+ position:absolute;
+ top:-60px;
+ font-size:30px;
+ animation:fall linear forwards;
+ pointer-events:none;
+}
+@keyframes fall{
+ to{transform:translateY(120vh) rotate(720deg);opacity:0}
+}
+#flower{
+ position:relative;
+ width:min(290px,82vw);
+ height:min(290px,82vw);
+ opacity:0;
+ transform:scale(.2);
+ transition:opacity 2s,transform 2s;
+ z-index:4;
+ flex:none;
+}
+#flower.visible{
+ opacity:1;transform:scale(1);
+}
+#flowerCore{
+ position:absolute;inset:0;
+ transform-origin:center;
+}
+#flower.rotating #flowerCore{
+ animation:flowerTurn 28s linear infinite;
+}
+@keyframes flowerTurn{
+ to{transform:rotate(360deg)}
+}
+.petal{
+ position:absolute;
+ left:calc(50% - 35px);
+ top:calc(50% - 125px);
+ width:70px;height:115px;
+ background:linear-gradient(145deg,#fff0fc,#ff77c8,#b85cff);
+ border-radius:50% 50% 40% 40%;
+ transform-origin:35px 135px;
+ transform:rotate(var(--angle)) scale(0);
+ transition:transform 1.3s cubic-bezier(.2,1.5,.4,1);
+ box-shadow:0 0 20px #ff9ee3;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#5b1756;
+ font-size:12px;
+ font-weight:bold;
+ padding:8px;
+}
+.petal.active{
+ transform:rotate(var(--angle)) scale(1);
+}
+.petal span{
+ display:block;
+ animation:labelCounter 28s linear infinite reverse;
+}
+@keyframes labelCounter{
+ to{transform:rotate(360deg)}
+}
+#center{
+ position:absolute;
+ width:65px;height:65px;
+ background:radial-gradient(#fff4a8,#ffbf55,#ff8bca);
+ border-radius:50%;
+ left:calc(50% - 32.5px);
+ top:calc(50% - 32.5px);
+ box-shadow:0 0 35px #ffdc7b;
+ z-index:5;
+}
+#hint{
+ position:absolute;
+ bottom:calc(7% + env(safe-area-inset-bottom));
+ width:90%;
+ font-size:clamp(15px,4vw,18px);
+ text-align:center;
+ color:#fff0ff;
+ opacity:0;
+ transition:opacity 1s;
+ z-index:6;
+ text-shadow:0 1px 8px #754078;
+}
+#hint.show{opacity:1}
+#date{
+ position:absolute;
+ bottom:calc(16px + env(safe-area-inset-bottom));
+ opacity:0;
+ color:#ffe4fa;
+ font-size:11px;
+ letter-spacing:4px;
+ transition:opacity 2s;
+ text-align:center;
+}
+
+.finalHeart{
+ position:absolute;
+ font-size:clamp(30px,8vw,44px);
+ cursor:pointer;
+ animation:float 3s ease-in-out infinite;
+ z-index:8;
+ filter:drop-shadow(0 0 12px pink);
+}
+.finalHeart.big{
+ font-size:clamp(85px,23vw,130px);
+ z-index:12;
+ animation:bigPulse 1.8s ease-in-out infinite;
+}
+@keyframes bigPulse{
+ 50%{transform:translate(-50%,-50%) scale(1.13)}
+}
+@keyframes float{
+ 50%{transform:translateY(-25px) rotate(12deg)}
+}
+.falling{
+ animation:heartFall 1.8s ease-in forwards!important;
+}
+@keyframes heartFall{
+ to{transform:translateY(120vh) rotate(540deg);opacity:0}
+}
+.flyUp{
+ animation:flyUp 1.5s ease-in forwards!important;
+}
+@keyframes flyUp{
+ to{transform:translateY(-130vh) rotate(400deg);opacity:0}
+}
+#flower.spinning{
+ animation:spinFall 3s ease-in forwards;
+}
+@keyframes spinFall{
+ 0%{transform:rotate(0) scale(1)}
+ 65%{transform:rotate(1100deg) scale(1.05)}
+ 100%{transform:translateY(120vh) rotate(1500deg) scale(.5);opacity:0}
+}
+
+/* Диалоги */
+.dialog{
+ z-index:15;
+ text-align:center;
+ width:min(92vw,480px);
+ padding:24px 18px;
+ animation:appear .9s ease both;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px) scale(.94)}
+ to{opacity:1;transform:none}
+}
+.dialog h1{
+ font-size:clamp(27px,7vw,42px);
+ line-height:1.3;
+ text-shadow:0 0 18px #ffb5df;
+ margin:0 0 25px;
+}
+.action{
+ border:1px solid #ffffff99;
+ border-radius:999px;
+ padding:14px 28px;
+ min-width:120px;
+ background:#fff2;
+ color:white;
+ font-size:17px;
+ box-shadow:0 0 18px #ffb5df55;
+ cursor:pointer;
+}
+#nextLove{
+ background:linear-gradient(135deg,#ff80bd,#b875f5);
+}
+.evaporate{
+ animation:evaporate 1.1s ease forwards!important;
+ pointer-events:none;
+}
+@keyframes evaporate{
+ to{
+  opacity:0;
+  transform:scale(1.5) translateY(-30px);
+  filter:blur(15px);
+ }
+}
+
+/* Стаканчики */
+.cupTitle{
+ position:absolute;
+ top:20%;
+ width:90%;
+ text-align:center;
+ font-size:clamp(22px,6vw,32px);
+ text-shadow:0 0 20px #ff9bd5;
+ z-index:20;
+ animation:appear 1.5s ease both;
+}
+.cupArea{
+ position:absolute;
+ top:50%;
+ left:50%;
+ transform:translate(-50%,-50%);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ gap:clamp(35px,12vw,75px);
+ width:100%;
+ z-index:20;
+}
+.cupSlot{
+ position:relative;
+ width:clamp(105px,25vw,130px);
+ height:150px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+}
+.cupHeart{
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ font-size:65px;
+ z-index:1;
+ cursor:pointer;
+ filter:drop-shadow(0 0 20px #ff5eae);
+}
 .cup{
- position:relative;font-size:85px;cursor:pointer;
- transition:transform 1s;
+ position:absolute;
+ left:50%;
+ top:50%;
+ transform:translate(-50%,-50%);
+ border:0;
+ background:transparent;
+ font-size:clamp(85px,23vw,120px);
+ cursor:pointer;
+ transition:transform 1.5s cubic-bezier(.2,1,.3,1),opacity 1.5s;
+ filter:drop-shadow(0 10px 12px #542a7044);
+ -webkit-tap-highlight-color:transparent;
+ z-index:2;
+ padding:0;
 }
-.cup .under{
- position:absolute;top:48px;left:50%;
- transform:translateX(-50%);font-size:43px;z-index:-1;
+.cup.lift{
+ transform:translate(-50%,calc(-50% - 150px)) rotate(-8deg) scale(1.12);
+ pointer-events:none;
 }
-.cup.up{transform:translateY(-85px) rotate(-12deg)}
-.cup.down{transform:translateY(45px) rotate(25deg)}
-#love{background:linear-gradient(135deg,#301052,#10051e)}
-.exit{
- position:relative;overflow:hidden;
- background:#f3f3f3;color:#333;
+.cup.drop{
+ transform:translate(-50%,120vh) rotate(35deg);
+ opacity:0;
+ pointer-events:none;
 }
-.exit .piece{
- position:absolute;width:18px;height:18px;
- background:#ddd;pointer-events:none;
- animation:shatter 1s forwards;
+.cupHeart.reveal{
+ animation:heartBeat 1.4s infinite;
 }
-@keyframes shatter{
- to{transform:translate(var(--x),var(--y)) rotate(600deg) scale(0);opacity:0}
+@keyframes heartBeat{
+ 50%{transform:translate(-50%,-50%) scale(1.2)}
 }
-#room{background:#ffdf38;color:#57265e}
-#game{background:linear-gradient(135deg,#32105e,#130523)}
-.fruits{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:17px;width:min(420px,95vw);margin-top:25px;
+
+/* Страница признания */
+.pageButtons{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:18px;
 }
-.fruit{
- position:relative;border-radius:25px;
- background:#ffffff18;padding:17px 5px;
- font-size:48px;cursor:pointer;
- border:2px solid #ffffff30;
- transition:transform .3s,background .3s;
+.pageButtons button{
+ min-width:190px;
+ font-size:17px;
+ padding:15px 25px;
 }
-.fruit:active{transform:scale(.9)}
-.fruit span{
- display:block;font-size:15px;margin-top:5px;
+#exitBtn{
+ background:linear-gradient(135deg,#e7b5ff,#bd8ce9);
 }
-.fruit .inside{
- position:absolute;inset:0;display:flex;
- align-items:center;justify-content:center;
- font-size:38px;opacity:0;transition:opacity .4s;
+.exitShell{
+ position:relative;
+ width:220px;
+ height:55px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
 }
-.fruit.found .inside{opacity:1}
-.fruit.found .outside{opacity:.15}
-#end{background:linear-gradient(135deg,#ff4b9b,#7c32df)}
+#exitBtn{
+ position:absolute;
+ inset:0;
+ width:100%;
+ z-index:2;
+}
+#exitBtn.broken{
+ animation:buttonBreak 1.4s ease-in forwards;
+ pointer-events:none;
+}
+@keyframes buttonBreak{
+ 0%{transform:translateY(0) rotate(0);opacity:1}
+ 35%{transform:rotate(12deg) translateX(10px)}
+ 100%{transform:translateY(110vh) rotate(80deg);opacity:0}
+}
+#moreBtn{
+ position:absolute;
+ inset:0;
+ width:100%;
+ background:linear-gradient(135deg,#ffb4d8,#fff0a8);
+ color:#773b70;
+ border:0;
+ opacity:0;
+ pointer-events:none;
+ z-index:1;
+}
+.exitShell.ready #moreBtn{
+ opacity:1;
+ pointer-events:auto;
+ transition:opacity .5s;
+}
+.exitShell.ready #exitBtn{
+ visibility:hidden;
+}
+
+/* Жёлтая концовка */
+#yellowMessage{
+ font-size:clamp(30px,8vw,48px);
+ text-align:center;
+ color:#8b4b22;
+ text-shadow:0 2px 0 #fff8,0 0 25px #fff;
+ padding:22px;
+ z-index:5;
+}
+.yellowHeart{
+ position:absolute;
+ font-size:32px;
+ cursor:pointer;
+ animation:float 3s ease-in-out infinite;
+ z-index:3;
+}
+#catButton{
+ position:absolute;
+ bottom:calc(6% + env(safe-area-inset-bottom));
+ font-size:34px;
+ width:72px;height:65px;
+ border:0;
+ border-radius:50%;
+ background:#fff9;
+ color:#8b4b22;
+ box-shadow:0 0 22px #fff8;
+ z-index:12;
+}
+#rainbowOverlay{
+ position:absolute;
+ inset:0;
+ opacity:0;
+ pointer-events:none;
+ z-index:2;
+ background:linear-gradient(120deg,
+ #ff4545,#ffad38,#fff34a,#51e987,#4e9fff,#b45cff);
+ background-size:400% 400%;
+ transition:opacity 1.5s;
+ animation:rainbowBg 5s linear infinite;
+}
+@keyframes rainbowBg{
+ to{background-position:100% 50%}
+}
+#rainbowText{
+ display:none;
+ position:absolute;
+ top:34%;
+ width:92%;
+ text-align:center;
+ font-size:clamp(27px,7vw,43px);
+ font-weight:bold;
+ z-index:10;
+ animation:rainbow 2s linear infinite;
+}
+@keyframes rainbow{
+ 0%{color:#ff3434;text-shadow:0 0 18px #ff3434}
+ 20%{color:#ffb52e}
+ 40%{color:#fff34b}
+ 60%{color:#4bff91}
+ 80%{color:#55aaff}
+ 100%{color:#d66bff}
+}
+@media(max-height:650px){
+ #message{font-size:clamp(22px,5vw,36px);padding:12px}
+ #heartButton{top:70%}
+ #flower{transform:scale(.82)}
+ #flower.visible{transform:scale(.82)}
+}
 </style>
 </head>
+
 <body>
+<div id="screen">
 
-<section class="scene active" id="intro">
- <h1>С днём матери! ❤️</h1>
- <p>Мам, я тебя очень люблю 😘</p>
- <p>Спасибо за всё 🥰</p>
- <button onclick="show('cups')">Дальше ❤️</button>
-</section>
-
-<section class="scene" id="cups">
- <h1>Где сердечко? ❤️</h1>
- <p>Чтобы выйти, нажми на сердечко!</p>
- <div class="cups">
-  <div class="cup" onclick="choose(0)">
-   <div class="under">❤️</div><div class="cupicon">🥤</div>
-  </div>
-  <div class="cup" onclick="choose(1)">
-   <div class="under">❤️</div><div class="cupicon">🥤</div>
-  </div>
+ <div id="message">
+  С днём матери!<br>
+  Мам, я тебя очень люблю 😘 ❤️<br>
+  Спасибо за всё 🥰
  </div>
- <p id="cupMessage"></p>
-</section>
 
-<section class="scene" id="love">
- <h1>Я тебя тоже очень люблю! ❤️</h1>
- <p>Ты самая лучшая мама!</p>
- <div>
-  <button class="exit" id="exitButton" onclick="shatterExit()">Выйти из чата</button>
-  <button onclick="toRoom()">Это не всё 😘</button>
- </div>
-</section>
+ <button id="heartButton" aria-label="Открыть сюрприз">
+  <div class="heart"></div>
+ </button>
 
-<section class="scene" id="room">
- <h1>Спасибо за всё ❤️</h1>
- <p>Нажимай на сердечки!</p>
- <div style="font-size:55px;cursor:pointer" onclick="changeRoom()">💛 💜 💖 💗</div>
- <button onclick="toGame()">😺 Дальше</button>
-</section>
+ <div id="flower"></div>
+ <div id="hint"></div>
+ <div id="date">MOTHER DAY • 29.11.2026</div>
+ <div id="rainbowOverlay"></div>
 
-<section class="scene" id="game">
- <h1>Найди сердечко! ❤️</h1>
- <p>Нажми на фрукт, чтобы найти сердце.</p>
- <p>Нажми на сердце, чтобы пройти дальше!</p>
- <div class="fruits" id="fruits">
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍉</div><div class="inside">❤️</div><span>Арбуз</span></div>
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍓</div><div class="inside">❤️</div><span>Клубника</span></div>
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍊</div><div class="inside">❤️</div><span>Апельсин</span></div>
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍍</div><div class="inside">❤️</div><span>Ананас</span></div>
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍇</div><div class="inside">❤️</div><span>Виноград</span></div>
-  <div class="fruit" onclick="reveal(this)"> <div class="outside">🍑</div><div class="inside">❤️</div><span>Персик</span></div>
- </div>
-</section>
-
-<section class="scene" id="end">
- <h1>Ты нашла все сердечки! ❤️</h1>
- <div class="heart">💖</div>
- <h2>Мам, я тебя очень люблю! 😘</h2>
- <p>Спасибо, что ты у меня есть!</p>
- <button onclick="location.reload()">Сначала ❤️</button>
-</section>
+</div>
 
 <script>
-function show(id){
- document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
- setTimeout(()=>document.getElementById(id).classList.add('active'),150);
+const screen=document.getElementById('screen');
+const message=document.getElementById('message');
+const button=document.getElementById('heartButton');
+const flower=document.getElementById('flower');
+const hint=document.getElementById('hint');
+const date=document.getElementById('date');
+
+let stage=0;
+let petals=0;
+
+const wishes=[
+ 'Желаю вам<br>счастья',
+ 'Желаю успехов<br>во всём',
+ 'Желаю<br>любви',
+ 'Желаю<br>денег',
+ 'Желаю<br>здоровья'
+];
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+function say(t){
+ hint.textContent=t;
+ hint.classList.add('show');
 }
 
-function choose(n){
- const cups=document.querySelectorAll('.cup');
- cups.forEach((c,i)=>c.classList.add(i===n?'up':'down'));
- document.getElementById('cupMessage').textContent='Вот оно! ❤️';
- setTimeout(()=>show('love'),1400);
+// НАЧАЛО
+async function start(){
+ await sleep(500);
+ screen.style.background=
+ 'radial-gradient(ellipse at center,#c99be9,#9d72c6,#7854a5)';
+ await sleep(2500);
+ message.style.opacity=1;
+ date.style.opacity=1;
+ await sleep(6000);
+ createHeart();
 }
 
-function shatterExit(){
- const btn=document.getElementById('exitButton');
- if(btn.dataset.broken)return;
- btn.dataset.broken='1';
- const rect=btn.getBoundingClientRect();
- const count=45;
- for(let i=0;i<count;i++){
-  const p=document.createElement('div');
-  p.className='piece';
-  p.style.left=(rect.left+Math.random()*rect.width)+'px';
-  p.style.top=(rect.top+Math.random()*rect.height)+'px';
-  p.style.setProperty('--x',(Math.random()*500-250)+'px');
-  p.style.setProperty('--y',(Math.random()*500-250)+'px');
-  document.body.appendChild(p);
-  setTimeout(()=>p.remove(),1100);
+// СЕРДЦЕ ИЗ ЧАСТИЦ
+function createHeart(){
+ let cx=innerWidth/2;
+ let cy=innerHeight*.72;
+
+ for(let i=0;i<1000;i++){
+  let t=Math.random()*Math.PI*2;
+  let r=Math.sqrt(Math.random());
+
+  let x=16*Math.sin(t)**3;
+  let y=13*Math.cos(t)
+   -5*Math.cos(2*t)
+   -2*Math.cos(3*t)
+   -Math.cos(4*t);
+
+  let p=document.createElement('div');
+  p.className='particle';
+  p.style.left=cx+x*5*r+'px';
+  p.style.top=cy-y*5*r+'px';
+  p.style.opacity='0';
+
+  screen.appendChild(p);
+
+  setTimeout(()=>{
+   p.style.transition='opacity 1.8s';
+   p.style.opacity='.9';
+  },Math.random()*1500);
  }
- btn.style.transition='opacity .5s';
- btn.style.opacity='0';
- setTimeout(()=>btn.remove(),550);
+
+ button.classList.add('show');
 }
 
-function toRoom(){
- const room=document.getElementById('room');
- room.style.background='#6d24a8';
- room.style.color='white';
- show('room');
+// ДОЖДЬ ЦВЕТОВ
+function rain(){
+ let a=['🌸','🌷','🌺','🌼','💮','🌻','🪷'];
+
+ for(let i=0;i<130;i++){
+  setTimeout(()=>{
+   let f=document.createElement('div');
+   f.className='flowerRain';
+   f.textContent=a[Math.floor(Math.random()*a.length)];
+   f.style.left=Math.random()*100+'vw';
+   f.style.animationDuration=3+Math.random()*4+'s';
+
+   screen.appendChild(f);
+   setTimeout(()=>f.remove(),7500);
+  },i*35);
+ }
 }
 
-let colors=['#6d24a8','#8e44ad','#502080','#35105e','#9b59b6'];
-let colorIndex=0;
-function changeRoom(){
- colorIndex=(colorIndex+1)%colors.length;
- document.getElementById('room').style.background=colors[colorIndex];
+// СОЗДАНИЕ ЦВЕТКА
+function makeFlower(){
+ flower.innerHTML='<div id="flowerCore"></div>';
+
+ let core=document.getElementById('flowerCore');
+
+ wishes.forEach((w,i)=>{
+  let p=document.createElement('div');
+  p.className='petal';
+  p.style.setProperty('--angle',i*72+'deg');
+  p.innerHTML='<span>'+w+'</span>';
+  core.appendChild(p);
+ });
+
+ let c=document.createElement('div');
+ c.id='center';
+ core.appendChild(c);
 }
 
-function toGame(){
- show('game');
-}
+// НАЖАТИЕ НА СЕРДЦЕ
+button.addEventListener('click',async()=>{
+ if(stage!==0)return;
 
-let found=0;
-function reveal(el){
- if(el.classList.contains('found'))return;
- el.classList.add('found');
- el.querySelector('.inside').style.cursor='pointer';
- el.querySelector('.inside').onclick=function(e){
-  e.stopPropagation();
-  if(!el.dataset.collected){
-   el.dataset.collected='1';
-   found++;
-   el.style.background='#ff4d9166';
-   if(found===6)setTimeout(()=>show('end'),700);
+ stage=1;
+ button.style.opacity=0;
+ message.style.opacity=0;
+ date.style.opacity=0;
+
+ rain();
+
+ await sleep(3500);
+
+ document.querySelectorAll('.particle').forEach(p=>p.remove());
+
+ makeFlower();
+ flower.classList.add('visible','rotating');
+
+ say('Нажимай на экран, чтобы открывать лепестки 🌷');
+
+ stage=2;
+});
+
+// ОТКРЫТИЕ ЛЕПЕСТКОВ
+screen.addEventListener('click',async e=>{
+
+ if(stage===2){
+
+  if(button.contains(e.target))return;
+
+  let p=flower.querySelectorAll('.petal')[petals];
+
+  if(!p)return;
+
+  p.classList.add('active');
+  petals++;
+
+  if(petals===5){
+   hint.textContent='Все желания для тебя ❤️ Нажми ещё раз!';
+   stage=3;
   }
+
+ }else if(stage===3){
+
+  stage=4;
+  hint.classList.remove('show');
+
+  flower.classList.remove('rotating');
+  flower.classList.add('spinning');
+
+  await sleep(3000);
+
+  flower.style.display='none';
+
+  finalHearts();
+
+  stage=5;
+ }
+});
+
+// МНОГО СЕРДЕЦ
+function finalHearts(){
+
+ let em=['❤️','💗','💕','💖','💞','💝','💘'];
+
+ for(let i=0;i<34;i++){
+
+  let h=document.createElement('div');
+  h.className='finalHeart';
+  h.textContent=em[i%em.length];
+
+  h.style.left=Math.random()*88+'vw';
+  h.style.top=Math.random()*82+'vh';
+
+  h.style.animationDelay=Math.random()*3+'s';
+
+  screen.appendChild(h);
+ }
+
+ // ОГРОМНОЕ СЕРДЦЕ
+ let big=document.createElement('div');
+
+ big.className='finalHeart big';
+ big.textContent='❤️';
+ big.id='bigHeart';
+ big.style.left='50%';
+ big.style.top='50%';
+ big.style.transform='translate(-50%,-50%)';
+
+ big.onclick=e=>{
+  e.stopPropagation();
+
+  if(stage!==5)return;
+
+  stage=6;
+
+  document.querySelectorAll('.finalHeart').forEach(h=>{
+   h.classList.add('falling');
+  });
+
+  setTimeout(loveIntro,1400);
+ };
+
+ screen.appendChild(big);
+
+ say('Найди огромное сердечко и нажми на него ❤️');
+}
+
+// ПРИЗНАНИЕ
+function loveIntro(){
+
+ hint.classList.remove('show');
+
+ let d=document.createElement('div');
+ d.className='dialog';
+ d.id='loveIntro';
+
+ d.innerHTML=`
+  <h1>Я тебя люблю 😘❤️</h1>
+  <button class="action" id="nextLove">
+   Дальше 💗
+  </button>
+ `;
+
+ screen.appendChild(d);
+
+ document.getElementById('nextLove').onclick=()=>{
+
+  if(stage!==6)return;
+  stage=7;
+
+  d.classList.add('evaporate');
+
+  document.querySelectorAll('.finalHeart').forEach(h=>{
+   h.classList.add('evaporate');
+  });
+
+  setTimeout(()=>{
+   d.remove();
+
+   document.querySelectorAll('.finalHeart').forEach(h=>h.remove());
+
+   showCups();
+  },1100);
  };
 }
+
+// ДВА СТАКАНЧИКА
+function showCups(){
+
+ screen.style.background=
+ 'radial-gradient(ellipse at center,#c99be9,#9d72c6,#7854a5)';
+
+ let title=document.createElement('div');
+ title.className='cupTitle';
+ title.textContent='Где сердечко? Чтобы выйти, нажми сердечко ❤️';
+ screen.appendChild(title);
+
+ let area=document.createElement('div');
+ area.className='cupArea';
+ area.id='cupArea';
+
+ let hearts=[];
+ let cups=[];
+
+ for(let i=0;i<2;i++){
+
+  let slot=document.createElement('div');
+  slot.className='cupSlot';
+
+  let heart=document.createElement('div');
+  heart.className='cupHeart';
+  heart.textContent='❤️';
+  heart.setAttribute('aria-label','Сердечко '+(i+1));
+
+  let cup=document.createElement('button');
+  cup.className='cup';
+  cup.textContent='🥤';
+  cup.setAttribute('aria-label','Стаканчик '+(i+1));
+
+  cup.onclick=()=>chooseCup(i);
+
+  slot.appendChild(heart);
+  slot.appendChild(cup);
+  area.appendChild(slot);
+
+  hearts.push(heart);
+  cups.push(cup);
+ }
+
+ screen.appendChild(area);
+
+ function chooseCup(index){
+
+  if(stage!==7)return;
+  stage=8;
+
+  title.classList.add('evaporate');
+
+  // Поднимается только выбранный стаканчик.
+  // Сердце остаётся на своём месте.
+  cups[index].classList.add('lift');
+
+  // Второй стаканчик падает.
+  cups[1-index].classList.add('drop');
+
+  setTimeout(()=>{
+   title.remove();
+
+   // Открываем оба сердца для нажатия.
+   hearts.forEach(h=>h.classList.add('reveal'));
+  },1100);
+
+  hearts.forEach(heart=>{
+   heart.onclick=()=>{
+    if(stage!==8)return;
+
+    stage=9;
+
+    area.classList.add('evaporate');
+
+    setTimeout(()=>{
+     area.remove();
+     lovePage();
+    },1100);
+   };
+  });
+ }
+}
+
+// НОВАЯ СТРАНИЦА
+function lovePage(){
+
+ screen.style.background=
+ 'radial-gradient(ellipse at center,#dca9f5,#ad7bd1,#8056aa)';
+
+ let page=document.createElement('div');
+ page.className='dialog';
+ page.id='lovePage';
+
+ page.innerHTML=`
+  <h1>Я тебя тоже очень люблю! ❤️</h1>
+
+  <div class="pageButtons">
+   <div class="exitShell" id="exitShell">
+    <button class="action" id="exitBtn">
+     Выйти из чата
+    </button>
+
+    <button class="action" id="moreBtn">
+     Это не всё 😘
+    </button>
+   </div>
+  </div>
+ `;
+
+ screen.appendChild(page);
+
+ let shell=document.getElementById('exitShell');
+ let exit=document.getElementById('exitBtn');
+ let more=document.getElementById('moreBtn');
+
+ more.onclick=()=>{
+
+  // Нельзя нажать до полного падения первой кнопки.
+  if(stage!==9 || !shell.classList.contains('ready'))return;
+
+  stage=10;
+
+  page.classList.add('evaporate');
+
+  setTimeout(()=>{
+   page.remove();
+   yellow();
+  },1100);
+ };
+
+ exit.onclick=()=>{
+
+  if(stage!==9 || shell.classList.contains('broken'))return;
+
+  shell.classList.add('broken');
+  exit.classList.add('broken');
+
+  // Ждём полного окончания анимации падения.
+  exit.addEventListener('animationend',()=>{
+   exit.style.display='none';
+   shell.classList.add('ready');
+  },{once:true});
+ };
+}
+
+// ЖЁЛТАЯ КОМНАТА
+function yellow(){
+
+ screen.style.background='#ffd95b';
+ screen.style.transition='background 2.5s';
+
+ document.querySelectorAll('.particle,.finalHeart,.dialog')
+ .forEach(x=>x.remove());
+
+ let t=document.createElement('div');
+ t.id='yellowMessage';
+ t.textContent='Спасибо за всё ❤️';
+
+ screen.appendChild(t);
+
+ let palette=[
+  '#ffd95b','#ffb3cf','#b9a2ff',
+  '#9be7d8','#ffad69','#f6a8ff'
+ ];
+
+ for(let i=0;i<32;i++){
+
+  let h=document.createElement('div');
+  h.className='yellowHeart';
+
+  h.textContent=['💛','💖','💗','🧡'][i%4];
+
+  h.style.left=Math.random()*90+'vw';
+  h.style.top=Math.random()*80+'vh';
+
+  h.onclick=()=>{
+
+   let c=palette[Math.floor(Math.random()*palette.length)];
+
+   screen.style.background=c;
+
+   t.style.color=c==='#ffd95b'
+    ?'#8b4b22':'#63385f';
+  };
+
+  screen.appendChild(h);
+ }
+
+ let cat=document.createElement('button');
+ cat.id='catButton';
+ cat.textContent='😺';
+
+ screen.appendChild(cat);
+
+ // РАДУЖНЫЙ ФИНАЛ
+ cat.onclick=()=>{
+
+  if(stage!==10)return;
+
+  stage=11;
+
+  document.getElementById('rainbowOverlay').style.opacity='.78';
+
+  t.remove();
+
+  document.querySelectorAll('.yellowHeart').forEach(h=>{
+   h.textContent='💖';
+  });
+
+  let f=document.createElement('div');
+  f.id='rainbowText';
+  f.textContent='Это всё! Я тебя очень люблю ❤️';
+  f.style.display='block';
+
+  screen.appendChild(f);
+
+  cat.remove();
+ };
+}
+
+start();
 </script>
+
 </body>
 </html>
